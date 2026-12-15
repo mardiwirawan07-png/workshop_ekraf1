@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebes Heritage — Eksplorasi Wisata Budaya Sulawesi Selatan</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Sans-serif Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ulin: '#1A1512',        /* Hitam arang / kayu ulin */
+                        ulinLight: '#28201B',   /* Cokelat tua aksen */
+                        marun: '#7A1C1C',       /* Merah marun terakota khas Toraja/Bugis */
+                        marunDark: '#591212',
+                        emas: '#D4AF37',        /* Emas kuningan tradisional */
+                        emasMuda: '#F3E5AB',
+                        krem: '#FAF7F2',        /* Latar belakang hangat */
+                        pasir: '#EFE9DF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-krem text-ulin font-sans antialiased selection:bg-marun selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. HEADER & NAVIGASI ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-ulin/95 backdrop-blur-md border-b border-emas/20 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-marun to-marunDark border border-emas/60 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass text-emas text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-wide text-white block leading-none">Celebes<span class="text-emas">Heritage</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-emasMuda/80 block mt-0.5">Sulawesi Selatan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#beranda" class="text-gray-200 hover:text-emas transition-colors">Beranda</a>
+                    <a href="#paket-wisata" class="text-gray-200 hover:text-emas transition-colors">Paket Wisata</a>
+                    <a href="#warisan-budaya" class="text-gray-200 hover:text-emas transition-colors">Warisan Budaya</a>
+                    <a href="#booking" class="text-gray-200 hover:text-emas transition-colors">Kalkulator & Booking</a>
+                    <a href="#testimoni" class="text-gray-200 hover:text-emas transition-colors">Testimoni</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-emas to-yellow-600 hover:from-yellow-500 hover:to-yellow-600 text-ulin font-bold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-emas/20 transition-all">
+                        <span>Pesan Sekarang</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2.5 rounded-xl text-gray-200 hover:text-emas hover:bg-ulinLight focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ulin border-t border-emas/20 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-ulinLight hover:text-emas">Beranda</a>
+            <a href="#paket-wisata" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-ulinLight hover:text-emas">Paket Wisata</a>
+            <a href="#warisan-budaya" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-ulinLight hover:text-emas">Warisan Budaya</a>
+            <a href="#booking" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-ulinLight hover:text-emas">Kalkulator & Booking</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-ulinLight hover:text-emas">Testimoni</a>
+            <div class="pt-2">
+                <a href="#booking" class="mobile-link flex items-center justify-center gap-2 w-full bg-emas text-ulin font-bold py-3 rounded-xl">
+                    <span>Pesan Paket Sekarang</span>
+                    <i class="fa-solid fa-calendar-check"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-ulin">
+        <!-- Background Image with Warm Cultural Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1920&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1A1512/D4AF37?text=Rumah+Adat+Tongkonan+Sulawesi+Selatan';"
+                alt="Arsitektur Adat Sulawesi Selatan" 
+                class="w-full h-full object-cover object-center opacity-45 scale-105 transition-transform duration-1000"
+            >
+            <!-- Gradient Overlays: Hitam Ulin, Marun, dan Aksen Emas -->
+            <div class="absolute inset-0 bg-gradient-to-r from-ulin via-ulin/85 to-marunDark/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ulin via-transparent to-ulin/40"></div>
+        </div>
+
+        <!-- Decorative Ethnic Pattern Border -->
+        <div class="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-marun via-emas to-marun z-10"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-marun/40 border border-emas/40 text-emasMuda text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                    <i class="fa-solid fa-sparkles text-emas"></i>
+                    <span>Kurasi Perjalanan Budaya Autentik • Tanah Para Raja & Pelaut Ulung</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+                    Menyelami Jiwa & Warisan Leluhur <span class="text-transparent bg-clip-text bg-gradient-to-r from-emas via-emasMuda to-emas italic">Sulawesi Selatan</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-gray-300 leading-relaxed mb-8 max-w-2xl">
+                    Dari megahnya arsitektur <strong class="text-white">Tongkonan Toraja</strong>, kejayaan maritim <strong class="text-white">Bugis-Makassar</strong> dan perahu Pinisi, hingga kearifan ekologis <strong class="text-white">Ammatoa Kajang</strong>. Temukan kisah peradaban abadi dalam perjalanan yang terkurasi eksklusif.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#paket-wisata" class="inline-flex items-center justify-center gap-3 bg-marun hover:bg-marunDark text-white border border-emas/50 font-semibold px-7 py-4 rounded-xl shadow-xl hover:shadow-marun/40 transition-all text-center">
+                        <span>Eksplorasi Paket Budaya</span>
+                        <i class="fa-solid fa-compass"></i>
+                    </a>
+                    <a href="#warisan-budaya" class="inline-flex items-center justify-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-semibold px-7 py-4 rounded-xl transition-all text-center">
+                        <span>Kenali 4 Pilar Budaya</span>
+                        <i class="fa-solid fa-book-open text-emas"></i>
+                    </a>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-white/15 max-w-xl">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-emas">15+ Tahun</p>
+                        <p class="text-xs sm:text-sm text-gray-400">Pemandu Lokal Bersertifikat</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-emas">4 Suku</p>
+                        <p class="text-xs sm:text-sm text-gray-400">Toraja, Bugis, Makassar, Kajang</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-emas">4.9 / 5.0</p>
+                        <p class="text-xs sm:text-sm text-gray-400">Kepuasan Wisatawan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. FILTER & KATALOG PAKET WISATA BUDAYA ==================== -->
+    <section id="paket-wisata" class="py-20 md:py-28 bg-krem">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-marun font-bold text-xs uppercase tracking-[0.2em] block mb-2">Katalog Ekspedisi Budaya</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ulin mb-4">Pilihan Paket Wisata Budaya Sulsel</h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Rencanakan perjalanan bermakna dengan pendampingan sejarawan dan pemandu adat lokal. Pilih durasi perjalanan yang sesuai dengan waktu liburan Anda.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="filter-container">
+                <button data-filter="Semua" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-marun text-white shadow-md">
+                    Semua Paket (4)
+                </button>
+                <button data-filter="1 Hari" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-ulin border border-gray-200 hover:border-marun">
+                    1 Hari (City & Heritage)
+                </button>
+                <button data-filter="2H1M" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-ulin border border-gray-200 hover:border-marun">
+                    2H1M (Karst & Prasejarah)
+                </button>
+                <button data-filter="3H2M" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-ulin border border-gray-200 hover:border-marun">
+                    3H2M (Toraja & Kajang)
+                </button>
+            </div>
+
+            <!-- Packages Grid (Rendered dynamically via JS) -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Cards will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SOROTAN KEKAYAAN BUDAYA (CULTURAL HIGHLIGHTS) ==================== -->
+    <section id="warisan-budaya" class="py-20 md:py-28 bg-ulin text-white relative overflow-hidden">
+        <!-- Subtle Decorative Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-marun/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emas/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-emas font-bold text-xs uppercase tracking-[0.2em] block mb-2">Ensiklopedia Ringkas</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white">4 Pilar Kekayaan Budaya Sulawesi Selatan</h2>
+                </div>
+                <p class="text-gray-400 text-sm sm:text-base max-w-md">
+                    Setiap destinasi dalam tur kami bukan sekadar pemandangan, melainkan ruang belajar hidup dari peradaban yang terjaga ratusan tahun.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pilar 1: Tongkonan Toraja -->
+                <div class="bg-ulinLight/90 border border-emas/20 hover:border-emas/60 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-marun/40 border border-emas/40 flex items-center justify-center text-emas text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-landmark-dome"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-emas uppercase tracking-wider">Tana Toraja</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Arsitektur Tongkonan & Aluk Todolo</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Rumah adat beratap melengkung menyerupai perahu yang menjadi pusat kehidupan sosial, kekerabatan, dan ritual leluhur masyarakat Toraja dengan ukiran kayu Pa'ssura' penuh makna filosofis.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-emasMuda">
+                        <span>Warisan Dunia UNESCO</span>
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Phinisi Bugis-Makassar -->
+                <div class="bg-ulinLight/90 border border-emas/20 hover:border-emas/60 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-marun/40 border border-emas/40 flex items-center justify-center text-emas text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-sailboat"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-emas uppercase tracking-wider">Bulukumba & Makassar</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Seni Pembuatan Kapal Pinisi</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Mahakarya maritim suku Bugis-Makassar yang dirakit tanpa paku besi dan tanpa cetak biru tertulis, berlandaskan doa serta kearifan navigasi nenek moyang pelaut Nusantara.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-emasMuda">
+                        <span>Warisan Budaya Takbenda</span>
+                        <i class="fa-solid fa-anchor"></i>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Ammatoa Kajang -->
+                <div class="bg-ulinLight/90 border border-emas/20 hover:border-emas/60 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-marun/40 border border-emas/40 flex items-center justify-center text-emas text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-emas uppercase tracking-wider">Kawasan Adat Kajang</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Filosofi Kamase-masea</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Prinsip hidup bersahaja, menolak kemewahan modern, dan menjaga kelestarian hutan adat (Borong Karamaka) oleh masyarakat Ammatoa yang selalu mengenakan busana serba hitam.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-emasMuda">
+                        <span>Konservasi Adat</span>
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                </div>
+
+                <!-- Pilar 4: Aksara Lontara & Tenun Sutra -->
+                <div class="bg-ulinLight/90 border border-emas/20 hover:border-emas/60 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-marun/40 border border-emas/40 flex items-center justify-center text-emas text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-emas uppercase tracking-wider">Wajo & Tanah Bugis</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-3">Aksara Lontara & Tenun Sutra</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Sistem tulisan kuno yang merekam epos sastra terpanjang di dunia (<em>I La Galigo</em>) serta tradisi menenun Lipa Sabbe (sarung sutra Sengkang) dengan motif geometris berbenang emas.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-emasMuda">
+                        <span>Sastra & Kriya Klasik</span>
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FORMULIR PEMESANAN & SIMULASI BIAYA INTERAKTIF ==================== -->
+    <section id="booking" class="py-20 md:py-28 bg-pasir/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-marun font-bold text-xs uppercase tracking-[0.2em] block mb-2">Reservasi & Estimasi Instan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ulin mb-4">Simulasi Biaya & Pemesanan Tur</h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Hitung estimasi biaya perjalanan budaya Anda secara transparan dan langsung amankan jadwal keberangkatan bersama tim kami.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Form Input (7 Kolom) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gray-100">
+                    <h3 class="font-serif text-2xl font-bold text-ulin mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-marun"></i>
+                        <span>Detail Rencana Perjalanan</span>
+                    </h3>
+
+                    <form id="booking-form" class="space-y-6">
+                        <!-- Pilih Paket Wisata -->
+                        <div>
+                            <label for="select-package" class="block text-sm font-semibold text-ulin mb-2">Pilih Paket Wisata Budaya</label>
+                            <select id="select-package" class="w-full px-4 py-3.5 rounded-xl border border-gray-300 bg-krem/50 text-ulin font-medium focus:outline-none focus:ring-2 focus:ring-marun focus:border-marun transition-all">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Jenis Tur (Private vs Open Trip) -->
+                        <div>
+                            <label class="block text-sm font-semibold text-ulin mb-2">Jenis Perjalanan</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tourType" value="open" class="peer sr-only" checked>
+                                    <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-marun peer-checked:bg-marun/5 transition-all">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="font-bold text-ulin text-sm">Open Trip (Gabungan)</span>
+                                            <i class="fa-solid fa-users text-marun"></i>
+                                        </div>
+                                        <p class="text-xs text-gray-500">Harga standar per orang, jadwal keberangkatan setiap akhir pekan.</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tourType" value="private" class="peer sr-only">
+                                    <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-marun peer-checked:bg-marun/5 transition-all">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="font-bold text-ulin text-sm">Private Tour (+25%)</span>
+                                            <i class="fa-solid fa-crown text-emas"></i>
+                                        </div>
+                                        <p class="text-xs text-gray-500">Armada & pemandu eksklusif khusus rombongan Anda, tanggal fleksibel.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Tanggal & Jumlah Peserta -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="travel-date" class="block text-sm font-semibold text-ulin mb-2">Tanggal Berangkat</label>
+                                <input type="date" id="travel-date" required class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-krem/50 text-ulin text-sm focus:outline-none focus:ring-2 focus:ring-marun">
+                            </div>
+
+                            <div>
+                                <label for="adult-count" class="block text-sm font-semibold text-ulin mb-2">Dewasa (12+ Thn)</label>
+                                <div class="flex items-center border border-gray-300 rounded-xl bg-krem/50 overflow-hidden">
+                                    <button type="button" onclick="adjustCount('adult', -1)" class="px-3.5 py-3 text-ulin hover:bg-gray-200 font-bold transition-colors">-</button>
+                                    <input type="number" id="adult-count" value="2" min="1" max="50" readonly class="w-full text-center bg-transparent font-bold text-ulin focus:outline-none">
+                                    <button type="button" onclick="adjustCount('adult', 1)" class="px-3.5 py-3 text-ulin hover:bg-gray-200 font-bold transition-colors">+</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="child-count" class="block text-sm font-semibold text-ulin mb-2">Anak (Diskon 30%)</label>
+                                <div class="flex items-center border border-gray-300 rounded-xl bg-krem/50 overflow-hidden">
+                                    <button type="button" onclick="adjustCount('child', -1)" class="px-3.5 py-3 text-ulin hover:bg-gray-200 font-bold transition-colors">-</button>
+                                    <input type="number" id="child-count" value="0" min="0" max="30" readonly class="w-full text-center bg-transparent font-bold text-ulin focus:outline-none">
+                                    <button type="button" onclick="adjustCount('child', 1)" class="px-3.5 py-3 text-ulin hover:bg-gray-200 font-bold transition-colors">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Data Pemesan -->
+                        <div class="pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="customer-name" class="block text-sm font-semibold text-ulin mb-2">Nama Lengkap Pemesan</label>
+                                <input type="text" id="customer-name" placeholder="Contoh: Andi Tenriadjeng" required class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-krem/50 text-ulin text-sm focus:outline-none focus:ring-2 focus:ring-marun">
+                            </div>
+                            <div>
+                                <label for="customer-phone" class="block text-sm font-semibold text-ulin mb-2">Nomor WhatsApp</label>
+                                <input type="tel" id="customer-phone" placeholder="Contoh: 0812-4100-8899" required class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-krem/50 text-ulin text-sm focus:outline-none focus:ring-2 focus:ring-marun">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Live Summary Card (5 Kolom) -->
+                <div class="lg:col-span-5 bg-ulin text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-emas/30 sticky top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-white/15 mb-6">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-emas font-semibold">Ringkasan Estimasi</span>
+                            <h3 class="font-serif text-2xl font-bold text-white mt-0.5">Rincian Biaya Tur</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-emas/20 flex items-center justify-center text-emas">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex justify-between items-start gap-4">
+                            <span class="text-gray-400">Paket Terpilih:</span>
+                            <span id="summary-pkg-name" class="font-semibold text-right text-emasMuda">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Durasi & Kategori:</span>
+                            <span id="summary-tour-type" class="font-medium text-white">Open Trip</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Tanggal Keberangkatan:</span>
+                            <span id="summary-date" class="font-medium text-white">-</span>
+                        </div>
+                        
+                        <div class="my-4 border-t border-dashed border-white/20 pt-4 space-y-2.5">
+                            <div class="flex justify-between text-gray-300">
+                                <span id="summary-adult-label">Dewasa (2 x Rp 0)</span>
+                                <span id="summary-adult-total" class="font-medium">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-300" id="summary-child-row">
+                                <span id="summary-child-label">Anak (0 x Rp 0)</span>
+                                <span id="summary-child-total" class="font-medium">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between text-emasMuda hidden" id="summary-private-row">
+                                <span>Biaya Eksklusif Private Tour (+25%)</span>
+                                <span id="summary-private-fee" class="font-medium">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/20 flex items-baseline justify-between">
+                            <span class="text-base font-semibold text-gray-200">Total Estimasi</span>
+                            <div class="text-right">
+                                <span id="summary-grand-total" class="font-serif text-3xl sm:text-4xl font-bold text-emas">Rp 0</span>
+                                <span class="block text-[11px] text-gray-400 mt-0.5">*Sudah termasuk pajak & retribusi adat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 space-y-3">
+                        <button type="button" onclick="handleBookingSubmit('whatsapp')" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Konfirmasi & Pesan via WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="handleBookingSubmit('invoice')" class="w-full py-3.5 px-6 rounded-xl bg-white/10 hover:bg-white/15 border border-emas/40 text-emasMuda font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span>Tampilkan Ringkasan Booking</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TESTIMONI WISATAWAN ==================== -->
+    <section id="testimoni" class="py-20 bg-krem border-t border-gray-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-marun font-bold text-xs uppercase tracking-[0.2em] block mb-2">Kisah Perjalanan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ulin">Kesan Para Penjelajah Budaya</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-emas text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                        "Pemandu dari Celebes Heritage sangat menguasai sejarah dan tata krama adat saat kami berkunjung ke Kete' Kesu dan Kawasan Kajang. Pengalaman spiritual dan budaya yang tidak terlupakan."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-marun text-white flex items-center justify-center font-serif font-bold">RW</div>
+                        <div>
+                            <h4 class="font-bold text-ulin text-sm">Ratna Wijaya</h4>
+                            <span class="text-xs text-gray-500">Jakarta • Paket Toraja 3H2M</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-emas text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                        "Melihat langsung proses pembuatan kapal Pinisi di Tana Beru dan bertemu tetua adat Ammatoa Kajang membuka wawasan keluarga kami tentang kearifan lokal Nusantara."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-ulin text-emas flex items-center justify-center font-serif font-bold">DP</div>
+                        <div>
+                            <h4 class="font-bold text-ulin text-sm">Dimas Pratama</h4>
+                            <span class="text-xs text-gray-500">Surabaya • Paket Kajang & Pinisi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex text-emas text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic mb-6">
+                        "Menyusuri sungai karst Rammang-Rammang di pagi hari lalu melihat cap telapak tangan berusia 45.000 tahun di Leang-Leang benar-benar magis. Pelayanan sangat profesional."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-marun text-white flex items-center justify-center font-serif font-bold">SN</div>
+                        <div>
+                            <h4 class="font-bold text-ulin text-sm">Siti Nurbaya</h4>
+                            <span class="text-xs text-gray-500">Bandung • Ekspedisi Maros-Pangkep</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-ulin text-gray-300 border-t-4 border-marun">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Col 1: Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-marun border border-emas/60 flex items-center justify-center">
+                            <i class="fa-solid fa-compass text-emas"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Celebes<span class="text-emas">Heritage</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Biro perjalanan wisata budaya & sejarah terkurasi di Sulawesi Selatan. Menghubungkan pelancong dengan nilai luhur, tradisi, dan masyarakat adat secara bertanggung jawab.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#beranda" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-ulinLight hover:bg-marun text-emas flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#beranda" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-ulinLight hover:bg-marun text-emas flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#beranda" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-ulinLight hover:bg-marun text-emas flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#beranda" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-ulinLight hover:bg-marun text-emas flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Paket Populer -->
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-white mb-4">Paket Populer</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#paket-wisata" class="hover:text-emas transition-colors">Jejak Kerajaan Gowa-Tallo (1 Hari)</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-emas transition-colors">Ritual Leluhur Tana Toraja (3H2M)</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-emas transition-colors">Adat Kajang & Kapal Pinisi (3H2M)</a></li>
+                        <li><a href="#paket-wisata" class="hover:text-emas transition-colors">Prasejarah Karst Maros-Pangkep (2H1M)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Kontak & Alamat -->
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-white mb-4">Kantor Makassar</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-emas mt-1"></i>
+                            <span>Jl. Somba Opu No. 142, Kec. Ujung Pandang, Kota Makassar, Sulawesi Selatan 90111</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-emas"></i>
+                            <span>+62 411 894 2210 / +62 812 4100 8899</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-emas"></i>
+                            <span>reservasi@celebesheritage.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Jam Operasional -->
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-white mb-4">Jam Operasional</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex justify-between">
+                            <span>Senin - Jumat:</span>
+                            <span class="text-white font-medium">08.30 - 17.30 WITA</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sabtu:</span>
+                            <span class="text-white font-medium">09.00 - 15.00 WITA</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Minggu / Libur:</span>
+                            <span class="text-emas font-medium">Layanan Darurat Tur 24 Jam</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5 p-3 rounded-xl bg-ulinLight border border-emas/20 text-xs text-emasMuda">
+                        <i class="fa-solid fa-shield-halved text-emas mr-1.5"></i> Anggota Resmi ASITA Sulawesi Selatan
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 Celebes Heritage Travel & Cultural Expeditions. Seluruh hak cipta dilindungi.</p>
+                <p>Dirancang untuk pelestarian budaya Sulawesi Selatan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. MODAL DETAIL ITINERARY ==================== -->
+    <div id="itinerary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ulin/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-emas/30 overflow-hidden animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="bg-ulin text-white px-6 py-5 flex items-center justify-between border-b border-emas/30">
+                <div>
+                    <span id="modal-duration-badge" class="inline-block px-3 py-0.5 rounded-full bg-marun text-emasMuda text-xs font-bold mb-1">3H2M</span>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">Judul Paket</h3>
+                </div>
+                <button onclick="closeModal('itinerary-modal')" aria-label="Tutup" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-marun text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                <!-- Highlights Bar -->
+                <div class="bg-krem p-4 rounded-2xl border border-pasir flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-gray-500 block">Harga Mulai Dari</span>
+                        <span id="modal-price" class="font-serif text-2xl font-bold text-marun">Rp 0</span>
+                        <span class="text-xs text-gray-500">/ orang</span>
+                    </div>
+                    <div class="text-sm text-gray-700">
+                        <i class="fa-solid fa-map-pin text-marun mr-1.5"></i>
+                        <span id="modal-destinations" class="font-medium">Destinasi</span>
+                    </div>
+                </div>
+
+                <!-- Jadwal Per Hari (Rundown) -->
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-ulin mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-route text-marun"></i>
+                        <span>Rencana Perjalanan (Itinerary)</span>
+                    </h4>
+                    <div id="modal-rundown" class="space-y-4">
+                        <!-- Rundown injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Include & Exclude -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                        <h5 class="font-bold text-emerald-900 text-sm mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            <span>Fasilitas Termasuk (Include)</span>
+                        </h5>
+                        <ul id="modal-include" class="space-y-1.5 text-xs sm:text-sm text-emerald-950">
+                            <!-- Include list -->
+                        </ul>
+                    </div>
+
+                    <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4">
+                        <h5 class="font-bold text-rose-900 text-sm mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-xmark text-rose-600"></i>
+                            <span>Tidak Termasuk (Exclude)</span>
+                        </h5>
+                        <ul id="modal-exclude" class="space-y-1.5 text-xs sm:text-sm text-rose-950">
+                            <!-- Exclude list -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-krem border-t border-gray-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button onclick="closeModal('itinerary-modal')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-100 transition-colors">
+                    Tutup
+                </button>
+                <button id="modal-select-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-marun hover:bg-marunDark text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition-colors">
+                    <span>Pilih Paket Ini</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL RINGKASAN BOOKING & NOTIFIKASI ==================== -->
+    <div id="booking-summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ulin/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-emas/40 overflow-hidden">
+            <div class="bg-marun text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-emas text-ulin flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold">Ringkasan Reservasi</h3>
+                </div>
+                <button onclick="closeModal('booking-summary-modal')" class="text-white/80 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="summary-modal-intro" class="text-sm text-gray-600"></p>
+                <div id="summary-modal-content" class="bg-krem p-4 rounded-2xl border border-pasir text-sm space-y-2 text-ulin font-medium">
+                    <!-- Dynamic booking details -->
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="copyBookingText()" class="flex-1 py-3 px-4 rounded-xl border border-marun text-marun hover:bg-marun/5 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-btn-text">Salin Detail</span>
+                    </button>
+                    <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Buka WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-ulin text-white border border-emas px-5 py-3.5 rounded-xl shadow-2xl items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-circle-info text-emas text-lg"></i>
+        <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Data Lengkap 4 Paket Wisata Budaya Sulawesi Selatan
+        const tourPackages = [
+            {
+                id: 'gowa-makassar',
+                title: 'Jejak Sejarah Kerajaan Gowa-Tallo & Maritim Makassar',
+                duration: '1 Hari',
+                categoryBadge: 'City & Royal Heritage',
+                price: 650000,
+                image: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/7A1C1C/F3E5AB?text=Benteng+Fort+Rotterdam+%26+Pinisi+Makassar',
+                destinations: ['Fort Rotterdam', 'Pelabuhan Paotere', 'Museum Balla Lompoa', 'Benteng Somba Opu', 'Pantai Losari'],
+                summary: 'Menelusuri kejayaan maritim Kesultanan Gowa-Tallo, arsitektur benteng abad ke-16, serta dermaga kapal kayu legendaris Paotere.',
+                rundown: [
+                    {
+                        day: 'Hari 1 — Penjelajahan Kota Bersejarah',
+                        activities: [
+                            '08.30: Penjemputan di hotel area Makassar oleh pemandu sejarah.',
+                            '09.00: Eksplorasi Benteng Fort Rotterdam & Museum La Galigo.',
+                            '11.00: Kunjungan ke Pelabuhan Tradisional Paotere melihat deretan kapal Pinisi.',
+                            '12.30: Makan siang kuliner khas Makassar (Coto Makassar / Konro).',
+                            '14.00: Mengunjungi Istana Kayu Museum Balla Lompoa di Sungguminasa, Gowa.',
+                            '15.30: Mengelilingi Kawasan Benteng Somba Opu & replika rumah adat Sulsel.',
+                            '17.30: Menikmati senja di Anjungan Pantai Losari & mencicipi Pisang Epe.'
+                        ]
+                    }
+                ],
+                include: [
+                    'Transportasi AC nyaman + BBM & Driver',
+                    'Pemandu wisata sejarah bersertifikat',
+                    'Tiket masuk seluruh museum & situs sejarah',
+                    '1x Makan siang khas Makassar & air mineral'
+                ],
+                exclude: [
+                    'Tiket pesawat menuju/dari Makassar',
+                    'Pengeluaran pribadi & oleh-oleh',
+                    'Asuransi perjalanan pribadi'
+                ]
+            },
+            {
+                id: 'tana-toraja',
+                title: 'Negeri di Atas Awan & Ritual Leluhur Tana Toraja',
+                duration: '3H2M',
+                categoryBadge: 'Highland & Ancestral Culture',
+                price: 2450000,
+                image: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/1A1512/D4AF37?text=Tongkonan+Tana+Toraja',
+                destinations: ["Kete' Kesu", 'Gua Londa', 'Tebing Lemo', 'Buntu Burake', 'Desa Adat Palawa'],
+                summary: 'Menyelami filosofi Aluk Todolo, kompleks pemakaman tebing batu kuno, deretan rumah adat Tongkonan, dan panorama negeri di atas awan.',
+                rundown: [
+                    {
+                        day: 'Hari 1 — Makassar menuju Rantepao, Tana Toraja',
+                        activities: [
+                            '07.30: Berangkat dari Makassar menyusuri pesisir barat Sulawesi.',
+                            '12.00: Makan siang di Kota Parepare & singgah di Gunung Nona (Bambapuang).',
+                            '16.30: Tiba di Rantepao, check-in hotel, dan orientasi budaya Toraja.'
+                        ]
+                    },
+                    {
+                        day: 'Hari 2 — Situs Kuno & Arsitektur Tongkonan',
+                        activities: [
+                            '08.30: Mengunjungi Desa Adat Kete’ Kesu (deretan Tongkonan & lumbung padi).',
+                            '10.30: Menelusuri Gua Londa & tebing pemakaman Lemo dengan patung Tau-Tau.',
+                            '13.00: Makan siang hidangan tradisional Pa’piong.',
+                            '15.00: Kunjungan ke Buntu Burake & Desa Tenun Sa’dan To’Barana.'
+                        ]
+                    },
+                    {
+                        day: 'Hari 3 — Negeri di Atas Awan Lolai & Kembali',
+                        activities: [
+                            '05.30: Menyaksikan hamparan awan pagi di Puncak Lolai.',
+                            '09.00: Singgah di Pasar Tradisional Bolu / pusat kopi Toraja.',
+                            '10.30: Perjalanan kembali menuju Bandara Sultan Hasanuddin / Makassar.'
+                        ]
+                    }
+                ],
+                include: [
+                    'Transportasi Pariwisata AC (Makassar - Toraja PP)',
+                    'Akomodasi Hotel Bintang 3 di Rantepao (2 Malam)',
+                    'Pemandu lokal Toraja fasih sejarah & adat',
+                    'Tiket masuk seluruh objek wisata & donasi adat',
+                    'Makan sesuai program (2x Sarapan, 3x Makan Siang)'
+                ],
+                exclude: [
+                    'Tiket pesawat PP',
+                    'Makan malam (opsional kuliner lokal)',
+                    'Tipping pemandu & sopir'
+                ]
+            },
+            {
+                id: 'kajang-bulukumba',
+                title: 'Kearifan Lokal Kajang & Galangan Kapal Pinisi Bulukumba',
+                duration: '3H2M',
+                categoryBadge: 'Indigenous & Maritime Craft',
+                price: 2150000,
+                image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/28201B/F3E5AB?text=Galangan+Kapal+Pinisi+%26+Adat+Kajang',
+                destinations: ['Kawasan Adat Ammatoa Kajang', 'Galangan Pinisi Tana Beru', 'Pantai Tanjung Bira', 'Tebing Apparalang'],
+                summary: 'Belajar kesahajaan hidup Kamase-masea bersama masyarakat adat berbaju hitam Ammatoa Kajang dan menyaksikan perakitan kapal Pinisi.',
+                rundown: [
+                    {
+                        day: 'Hari 1 — Makassar ke Galangan Kapal Tana Beru',
+                        activities: [
+                            '08.00: Berangkat menuju Kabupaten Bulukumba via jalur selatan.',
+                            '13.30: Mengunjungi pusat pembuatan kapal Pinisi di Tana Beru & dialog dengan Panrita Lopi (ahli pembuat perahu).',
+                            '16.30: Check-in penginapan di kawasan Tanjung Bira.'
+                        ]
+                    },
+                    {
+                        day: 'Hari 2 — Kawasan Adat Ammatoa Kajang',
+                        activities: [
+                            '08.00: Menuju Kawasan Adat Kajang Dalam (wajib mengenakan pakaian serba hitam tanpa alas kaki).',
+                            '10.00: Mengenal filosofi Kamase-masea, aturan hutan adat, dan tenun kain hitam Kajang.',
+                            '14.30: Kunjungan ke Tebing Karst Apparalang & bersantai di pasir putih Tanjung Bira.'
+                        ]
+                    },
+                    {
+                        day: 'Hari 3 — Pesisir Selatan & Kembali ke Makassar',
+                        activities: [
+                            '08.30: Waktu bebas menikmati pagi di Tanjung Bira.',
+                            '11.00: Check-out dan perjalanan kembali menuju Makassar melalui Jeneponto & Takalar.',
+                            '17.00: Tiba kembali di Makassar.'
+                        ]
+                    }
+                ],
+                include: [
+                    'Transportasi AC selama 3 hari + BBM & Driver',
+                    'Penginapan tepi pantai di Tanjung Bira (2 Malam)',
+                    'Pemandu pendamping adat Kajang & sewa kain hitam',
+                    'Tiket masuk kawasan adat, Tana Beru, dan Tanjung Bira',
+                    '2x Sarapan & 2x Makan Siang'
+                ],
+                exclude: [
+                    'Tiket pesawat & kebutuhan pribadi',
+                    'Aktivitas snorkeling/perahu kaca di Bira',
+                    'Makan malam'
+                ]
+            },
+            {
+                id: 'maros-pangkep',
+                title: 'Ekspedisi Prasejarah & Budaya Karst Maros-Pangkep',
+                duration: '2H1M',
+                categoryBadge: 'UNESCO Global Geopark',
+                price: 1250000,
+                image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://placehold.co/900x600/591212/F3E5AB?text=Karst+Rammang-Rammang+%26+Leang-Leang',
+                destinations: ['Taman Prasejarah Leang-Leang', 'Rammang-Rammang (Kampung Berua)', 'Taman Purbakala Sumpang Bita'],
+                summary: 'Menyusuri pegunungan karst terbesar kedua di dunia dan menyaksikan lukisan dinding gua purba berusia lebih dari 45.000 tahun.',
+                rundown: [
+                    {
+                        day: 'Hari 1 — Lukisan Gua Purba & Kampung Berua',
+                        activities: [
+                            '08.30: Penjemputan di Makassar menuju Kabupaten Maros.',
+                            '09.30: Eksplorasi Taman Prasejarah Leang-Leang (lukisan cadas babi rusa & cap tangan purba).',
+                            '12.00: Makan siang khas pedesaan Maros.',
+                            '14.00: Menyusuri Sungai Pute dengan perahu tradisional Jolloro menuju Kampung Berua di Rammang-Rammang.',
+                            '17.00: Check-in eco-lodge di tengah lembah karst Rammang-Rammang.'
+                        ]
+                    },
+                    {
+                        day: 'Hari 2 — Taman Purbakala Sumpang Bita & Kembali',
+                        activities: [
+                            '07.00: Menyaksikan kabut pagi di lembah batu karst Kampung Berua.',
+                            '10.00: Melanjutkan perjalanan ke Taman Purbakala Sumpang Bita di Kabupaten Pangkep.',
+                            '13.30: Kembali menuju Kota Makassar / Bandara Sultan Hasanuddin.'
+                        ]
+                    }
+                ],
+                include: [
+                    'Transportasi AC (2 Hari) & Perahu Jolloro Rammang-Rammang',
+                    '1 Malam menginap di Eco-Lodge Rammang-Rammang',
+                    'Pemandu Geopark & Arkeologi lokal',
+                    'Tiket masuk seluruh situs prasejarah',
+                    '1x Sarapan & 2x Makan Siang'
+                ],
+                exclude: [
+                    'Tiket pesawat PP',
+                    'Makan malam & camilan pribadi',
+                    'Dokumentasi drone (opsional)'
+                ]
+            }
+        ];
+
+        // State Aplikasi
+        let currentFilter = 'Semua';
+        let selectedPackageId = tourPackages[1].id; // Default Tana Toraja
+
+        // Format Rupiah
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Render Katalog Paket Wisata
+        function renderPackages(filter = 'Semua') {
+            const grid = document.getElementById('packages-grid');
+            const filtered = filter === 'Semua' 
+                ? tourPackages 
+                : tourPackages.filter(pkg => pkg.duration === filter);
+
+            grid.innerHTML = filtered.map(pkg => `
+                <article class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl border border-gray-100 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="relative h-60 sm:h-64 overflow-hidden bg-ulin">
+                            <img 
+                                src="${pkg.image}" 
+                                onerror="this.onerror=null;this.src='${pkg.fallbackImage}';"
+                                alt="${pkg.title}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-ulin/80 via-transparent to-transparent"></div>
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1 rounded-full bg-marun text-white text-xs font-bold shadow-md">
+                                    <i class="fa-regular fa-clock mr-1"></i> ${pkg.duration}
+                                </span>
+                                <span class="px-3.5 py-1 rounded-full bg-ulin/80 backdrop-blur-md text-emasMuda border border-emas/30 text-xs font-medium">
+                                    ${pkg.categoryBadge}
+                                </span>
+                            </div>
+
+                            <!-- Price Tag on Image Bottom -->
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-wider text-gray-300 block">Mulai dari</span>
+                                    <span class="font-serif text-2xl sm:text-3xl font-bold text-emas">${formatRupiah(pkg.price)}</span>
+                                    <span class="text-xs text-gray-300">/ org</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 sm:p-7">
+                            <h3 class="font-serif text-2xl font-bold text-ulin mb-3 group-hover:text-marun transition-colors leading-snug">
+                                ${pkg.title}
+                            </h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-5">
+                                ${pkg.summary}
+                            </p>
+
+                            <!-- Destinations Tags -->
+                            <div class="mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block mb-2">Destinasi Utama:</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${pkg.destinations.map(dest => `
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-krem border border-pasir text-ulin text-xs font-medium">
+                                            <i class="fa-solid fa-location-dot text-marun text-[10px]"></i> ${dest}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-gray-100 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="openItineraryModal('${pkg.id}')" class="flex-1 py-3 px-4 rounded-xl border border-ulin/20 hover:border-marun text-ulin hover:text-marun font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-regular fa-map"></i>
+                            <span>Lihat Itinerary</span>
+                        </button>
+                        <button type="button" onclick="selectPackageForBooking('${pkg.id}')" class="flex-1 py-3 px-4 rounded-xl bg-marun hover:bg-marunDark text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
+                            <span>Pilih Paket</span>
+                            <i class="fa-solid fa-check"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Setup Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-marun', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-ulin', 'border', 'border-gray-200');
+                });
+                btn.classList.remove('bg-white', 'text-ulin', 'border', 'border-gray-200');
+                btn.classList.add('bg-marun', 'text-white', 'shadow-md');
+                
+                currentFilter = btn.getAttribute('data-filter');
+                renderPackages(currentFilter);
+            });
+        });
+
+        // Modal Itinerary Functions
+        function openItineraryModal(pkgId) {
+            const pkg = tourPackages.find(p => p.id === pkgId);
+            if (!pkg) return;
+
+            document.getElementById('modal-duration-badge').textContent = `${pkg.duration} • ${pkg.categoryBadge}`;
+            document.getElementById('modal-title').textContent = pkg.title;
+            document.getElementById('modal-price').textContent = formatRupiah(pkg.price);
+            document.getElementById('modal-destinations').textContent = pkg.destinations.join(' • ');
+
+            // Render Rundown
+            const rundownContainer = document.getElementById('modal-rundown');
+            rundownContainer.innerHTML = pkg.rundown.map(item => `
+                <div class="border-l-2 border-marun pl-4 py-1">
+                    <h5 class="font-bold text-ulin text-sm sm:text-base mb-2">${item.day}</h5>
+                    <ul class="space-y-1.5 text-xs sm:text-sm text-gray-600">
+                        ${item.activities.map(act => `<li class="flex items-start gap-2"><span class="text-emas mt-1">•</span><span>${act}</span></li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            // Render Include & Exclude
+            document.getElementById('modal-include').innerHTML = pkg.include.map(inc => `
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i><span>${inc}</span></li>
+            `).join('');
+
+            document.getElementById('modal-exclude').innerHTML = pkg.exclude.map(exc => `
+                <li class="flex items-start gap-2"><i class="fa-solid fa-xmark text-rose-500 mt-1 text-xs"></i><span>${exc}</span></li>
+            `).join('');
+
+            // Bind Select Button in Modal
+            const selectBtn = document.getElementById('modal-select-btn');
+            selectBtn.onclick = () => {
+                closeModal('itinerary-modal');
+                selectPackageForBooking(pkg.id);
+            };
+
+            const modal = document.getElementById('itinerary-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Pilih Paket dari Katalog -> Scroll ke Form Booking & Update Dropdown
+        function selectPackageForBooking(pkgId) {
+            const selectEl = document.getElementById('select-package');
+            selectEl.value = pkgId;
+            calculateBookingEstimate();
+            
+            const bookingSection = document.getElementById('booking');
+            bookingSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('Paket wisata dipilih! Silakan atur tanggal dan jumlah peserta.');
+        }
+
+        // Kalkulator Simulasi Biaya Interaktif
+        function initBookingForm() {
+            const selectEl = document.getElementById('select-package');
+            selectEl.innerHTML = tourPackages.map(pkg => `
+                <option value="${pkg.id}">${pkg.title} (${pkg.duration}) — ${formatRupiah(pkg.price)}/org</option>
+            `).join('');
+            selectEl.value = selectedPackageId;
+
+            // Set default date (7 hari dari sekarang)
+            const dateInput = document.getElementById('travel-date');
+            const nextWeek = new Date();
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            const isoDate = nextWeek.toISOString().split('T')[0];
+            dateInput.min = new Date().toISOString().split('T')[0];
+            dateInput.value = isoDate;
+
+            // Event Listeners untuk kalkulasi real-time
+            selectEl.addEventListener('change', calculateBookingEstimate);
+            dateInput.addEventListener('change', calculateBookingEstimate);
+            document.querySelectorAll('input[name="tourType"]').forEach(radio => {
+                radio.addEventListener('change', calculateBookingEstimate);
+            });
+
+            calculateBookingEstimate();
+        }
+
+        function adjustCount(type, delta) {
+            const input = document.getElementById(type === 'adult' ? 'adult-count' : 'child-count');
+            const min = type === 'adult' ? 1 : 0;
+            const max = 50;
+            let val = parseInt(input.value || 0) + delta;
+            if (val < min) val = min;
+            if (val > max) val = max;
+            input.value = val;
+            calculateBookingEstimate();
+        }
+
+        function calculateBookingEstimate() {
+            const pkgId = document.getElementById('select-package').value;
+            const pkg = tourPackages.find(p => p.id === pkgId) || tourPackages[0];
+            const tourType = document.querySelector('input[name="tourType"]:checked').value;
+            const adultCount = parseInt(document.getElementById('adult-count').value) || 1;
+            const childCount = parseInt(document.getElementById('child-count').value) || 0;
+            const travelDate = document.getElementById('travel-date').value;
+
+            const adultPrice = pkg.price;
+            const childPrice = Math.round(pkg.price * 0.7); // Diskon 30% untuk anak
+
+            const adultSubtotal = adultCount * adultPrice;
+            const childSubtotal = childCount * childPrice;
+            const baseTotal = adultSubtotal + childSubtotal;
+            const privateFee = tourType === 'private' ? Math.round(baseTotal * 0.25) : 0;
+            const grandTotal = baseTotal + privateFee;
+
+            // Update Ringkasan UI
+            document.getElementById('summary-pkg-name').textContent = `${pkg.title} (${pkg.duration})`;
+            document.getElementById('summary-tour-type').textContent = tourType === 'private' ? 'Private Tour (Eksklusif)' : 'Open Trip (Gabungan)';
+            
+            if (travelDate) {
+                const formattedDate = new Date(travelDate).toLocaleDateString('id-ID', {
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                });
+                document.getElementById('summary-date').textContent = formattedDate;
+            } else {
+                document.getElementById('summary-date').textContent = 'Belum dipilih';
+            }
+
+            document.getElementById('summary-adult-label').textContent = `Dewasa (${adultCount} x ${formatRupiah(adultPrice)})`;
+            document.getElementById('summary-adult-total').textContent = formatRupiah(adultSubtotal);
+
+            document.getElementById('summary-child-label').textContent = `Anak (${childCount} x ${formatRupiah(childPrice)})`;
+            document.getElementById('summary-child-total').textContent = formatRupiah(childSubtotal);
+
+            const privateRow = document.getElementById('summary-private-row');
+            if (tourType === 'private') {
+                privateRow.classList.remove('hidden');
+                document.getElementById('summary-private-fee').textContent = formatRupiah(privateFee);
+            } else {
+                privateRow.classList.add('hidden');
+            }
+
+            document.getElementById('summary-grand-total').textContent = formatRupiah(grandTotal);
+
+            return {
+                pkg,
+                tourType,
+                adultCount,
+                childCount,
+                travelDate,
+                grandTotal
+            };
+        }
+
+        // Konfirmasi Booking (WhatsApp / Modal Ringkasan)
+        let latestBookingText = '';
+
+        function handleBookingSubmit(mode) {
+            const nameInput = document.getElementById('customer-name');
+            const phoneInput = document.getElementById('customer-phone');
+            const customerName = nameInput.value.trim();
+            const customerPhone = phoneInput.value.trim();
+
+            if (!customerName || !customerPhone) {
+                showToast('Mohon lengkapi Nama Lengkap dan Nomor WhatsApp Anda terlebih dahulu.');
+                if (!customerName) nameInput.focus();
+                else phoneInput.focus();
+                return;
+            }
+
+            const data = calculateBookingEstimate();
+            const tourLabel = data.tourType === 'private' ? 'Private Tour' : 'Open Trip';
+            const dateLabel = document.getElementById('summary-date').textContent;
+
+            latestBookingText = 
+`Halo Celebes Heritage! Saya ingin melakukan reservasi paket wisata budaya:
+
+*Nama Pemesan:* ${customerName}
+*No. WhatsApp:* ${customerPhone}
+*Paket Wisata:* ${data.pkg.title} (${data.pkg.duration})
+*Jenis Tur:* ${tourLabel}
+*Tanggal Berangkat:* ${dateLabel}
+*Jumlah Peserta:* ${data.adultCount} Dewasa, ${data.childCount} Anak
+*Estimasi Total Biaya:* ${formatRupiah(data.grandTotal)}
+
+Mohon informasi ketersediaan jadwal dan langkah pembayaran DP. Terima kasih!`;
+
+            const waUrl = `https://wa.me/6281241008899?text=${encodeURIComponent(latestBookingText)}`;
+
+            if (mode === 'whatsapp') {
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                document.getElementById('summary-modal-intro').textContent = 
+                    `Terima kasih, ${customerName}. Berikut adalah ringkasan reservasi perjalanan budaya Anda:`;
+                
+                document.getElementById('summary-modal-content').innerHTML = `
+                    <div class="flex justify-between"><span>Paket:</span><span class="font-bold text-right">${data.pkg.title}</span></div>
+                    <div class="flex justify-between"><span>Jenis Tur:</span><span>${tourLabel}</span></div>
+                    <div class="flex justify-between"><span>Tanggal:</span><span>${dateLabel}</span></div>
+                    <div class="flex justify-between"><span>Peserta:</span><span>${data.adultCount} Dewasa, ${data.childCount} Anak</span></div>
+                    <div class="flex justify-between"><span>Kontak:</span><span>${customerPhone}</span></div>
+                    <div class="pt-2 border-t border-pasir flex justify-between text-base font-bold text-marun">
+                        <span>Total Estimasi:</span>
+                        <span>${formatRupiah(data.grandTotal)}</span>
+                    </div>
+                `;
+
+                document.getElementById('wa-direct-link').href = waUrl;
+                const modal = document.getElementById('booking-summary-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        // Copy Text ke Clipboard (Kompatibel iFrame)
+        function copyBookingText() {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = latestBookingText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Detail reservasi berhasil disalin ke clipboard!');
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Close Modal on Backdrop Click
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'itinerary-modal') closeModal('itinerary-modal');
+            if (e.target.id === 'booking-summary-modal') closeModal('booking-summary-modal');
+        });
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPackages('Semua');
+            initBookingForm();
+        });
+    </script>
+</body>
+</html>
